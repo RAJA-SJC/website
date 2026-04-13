@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lightroom Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin:0;
+    font-family: Arial;
+    background:#111;
+    color:white;
+}
+
+/* Pages */
+.page { display:none; padding:20px; }
+.active { display:block; }
+
+/* Navbar */
+.navbar {
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#000;
+    display:flex;
+    justify-content:space-around;
+    padding:10px;
+    z-index:1000;
+}
+.navbar button {
+    background:none;
+    border:none;
+    color:white;
+    font-size:16px;
+}
+
+/* Hero */
+.hero {
+    text-align:center;
+    margin-top:80px;
+}
+.hero h1 {
+    font-size:40px;
+}
+
+/* Gallery */
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+    gap:10px;
+}
+.gallery img {
+    width:100%;
+    border-radius:10px;
+}
+
+/* Audio */
+.audio-box {
+    margin:15px 0;
+    background:#222;
+    padding:10px;
+    border-radius:10px;
+}
+
+/* Contact */
+.contact {
+    text-align:center;
+    margin-top:50px;
+}
+input, textarea {
+    width:80%;
+    padding:10px;
+    margin:10px;
+    border:none;
+    border-radius:5px;
+}
+button.submit {
+    background:#0095f6;
+    color:white;
+    padding:10px 20px;
+    border:none;
+}
+
+/* Space for navbar */
+body { padding-top:60px; }
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('gallery')">Gallery</button>
+    <button onclick="showPage('audio')">Audio</button>
+    <button onclick="showPage('contact')">Contact</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+    <div class="hero">
+        <h1>Lightroom Studio</h1>
+        <p>Edit. Create. Inspire ✨</p>
+        <img src="https://picsum.photos/400/250" style="width:90%; border-radius:10px;">
+    </div>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery" class="page">
+    <h2>Photo Gallery</h2>
+    <div class="gallery">
+        <img src="https://picsum.photos/300?1">
+        <img src="https://picsum.photos/300?2">
+        <img src="https://picsum.photos/300?3">
+        <img src="https://picsum.photos/300?4">
+        <img src="https://picsum.photos/300?5">
+        <img src="https://picsum.photos/300?6">
+    </div>
+</div>
+
+<!-- MUSIC -->
+<div id="audio" class="page">
+    <h2>Now Playing 🎵</h2>
+
+    <div class="audio-box" style="text-align:center;">
+        <img src="https://picsum.photos/200" style="width:150px; border-radius:10px;">
+        
+        <h3>My Favorite Song</h3>
+        <p>Artist Name</p>
+
+        <audio controls autoplay loop style="width:90%;">
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+</div>
+<!-- CONTACT -->
+<div id="contact" class="page">
+    <div class="contact">
+        <h2>Contact Us</h2>
+        <input placeholder="Your Name"><br>
+        <input placeholder="Email"><br>
+        <textarea placeholder="Message"></textarea><br>
+        <button class="submit">Send</button>
+    </div>
+</div>
+
+<script>
+function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
